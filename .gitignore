@@ -5,3 +5,4 @@
 .pepper
 *.raw
 *.png
+!/web/a/sky-transition.png
