@@ -48,10 +48,9 @@ const headers = {"content-type":"text/html; charset=utf-8","x-robots-tag":"noind
 const DIR = "/data/", UP = Bun.env.UP_KEY;
 const ver = () => { try { return String(Math.round(Bun.file(DIR + "app.js").lastModified / 1000)); } catch { return "0"; } };
 const TYPES: Record<string,string> = {css:"text/css; charset=utf-8",js:"text/javascript; charset=utf-8",webp:"image/webp",jpg:"image/jpeg",png:"image/png",svg:"image/svg+xml",ttf:"font/ttf",woff2:"font/woff2"};
-const TPL = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#07111c"><title>The Builders Camp · Tu historia</title>
+const TPL = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#6723a1"><title>The Builders Camp · Tu historia</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="/a/gebuk.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/a/app.css?__V__"></head><body>
-<canvas id="gl" aria-hidden="true"></canvas><div class="veil"></div>
 <main>
 <section id="intro">
 <img class="logo" src="/a/logo.svg" alt="The Builders Camp">
@@ -79,7 +78,7 @@ const TPL = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta na
 </section>
 <section id="call">
 <div class="top"><img class="logo" src="/a/logo.svg" alt="The Builders Camp"><button id="stop" class="end" hidden>Terminar</button></div>
-<div class="blob"></div>
+<div class="blob" aria-hidden="true"></div>
 <div id="status" class="state" role="status"></div>
 <div id="sub" class="sub"></div>
 <div id="log" class="log"></div>
@@ -96,10 +95,9 @@ const FOTOS = DIR + "fotos/";
 
 // The door: a kid types the phone or email they applied with and is taken to their own page.
 // Only salted hashes of those contacts are stored (priv/lookup.json); the contacts themselves never reach this server.
-const DOOR = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#07111c"><title>The Builders Camp · Tu historia</title>
+const DOOR = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#6723a1"><title>The Builders Camp · Tu historia</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="/a/gebuk.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/a/app.css?__V__"></head><body class="door">
-<canvas id="gl" aria-hidden="true"></canvas><div class="veil"></div>
 <main>
 <section id="intro">
 <img class="logo" src="/a/logo.svg" alt="The Builders Camp">
@@ -128,7 +126,7 @@ const find = (q: string) => { const s = q.trim().toLowerCase(); if (s.includes("
 // at most 8 tries per address every 10 minutes
 const tries = new Map<string, number[]>();
 const limited = (ip: string) => { const now = Date.now(), a = (tries.get(ip) || []).filter(t => now - t < 600_000); a.push(now); tries.set(ip, a); if (tries.size > 5000) tries.clear(); return a.length > 8; };
-const shell = (body: string) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Builders Camp</title><style>body{margin:0;background:#07111c;color:#efe9dd;font-family:system-ui,sans-serif;padding:48px 24px;line-height:1.5}h1{font-size:28px}p{color:#aeb0c0}</style></head><body>${body}</body></html>`;
+const shell = (body: string) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Builders Camp</title><style>body{margin:0;background:#6723a1;color:#fff8f1;font-family:system-ui,sans-serif;padding:48px 24px;line-height:1.5}h1{font-size:28px}p{color:#efdcff}</style></head><body>${body}</body></html>`;
 
 const notFound = () => new Response(shell(`<p>The Builders Camp</p><h1>Este link no es válido.</h1><p class="muted">Revisa que lo hayas copiado completo, o pídele tu link personal al equipo del camp.</p>`), {status:404, headers});
 
