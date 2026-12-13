@@ -1,0 +1,7 @@
+# never commit participants' data or keys
+*.csv
+*.json
+.upkey
+.pepper
+*.raw
+*.png
